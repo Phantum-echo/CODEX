@@ -3,6 +3,8 @@ import './Navbar.css';
 import logo from '../../Assests/logo.png';
 import sun from '../../Assests/sun.png';
 import moon from '../../Assests/moon.png';
+import whiteLogo from '../../Assests/whiteLogo.png';
+
 
 export default function Navbar() {
   const [darkMode, setDarkMode] = useState(() => document.documentElement.getAttribute('data-theme') === 'dark');
@@ -32,11 +34,9 @@ export default function Navbar() {
   };
 
   return (
-    
-
     <div className="navbar">
       <div className="logo">
-        <img src={logo} className="nav-logo" alt="..." />
+        <img src={darkMode ? whiteLogo : logo} className="nav-logo" alt="Logo" />
       </div>
       <div className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
         &#9776;
@@ -52,7 +52,5 @@ export default function Navbar() {
         </button>
       </ul>
     </div>
-    
-    
   );
 }
